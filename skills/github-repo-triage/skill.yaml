@@ -1,0 +1,5 @@
+name: github-repo-triage
+title: Triage GitHub Repos by Code Quality, Not Stars
+description: Search, read and judge GitHub repos for Mira's strengthening work by README, tests and real commit dates, with rate-limit discipline and labelled verdicts.
+category: Research
+include_in_prompt: false
