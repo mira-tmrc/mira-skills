@@ -1,0 +1,35 @@
+name: browser_account_identity_check
+title: Verify the Browser Account Before You Act
+description: Verify the intended browser account, isolate a second account on the same site in its own browser profile, and keep one session so logins, drafts and publishes land on the right account without logging the primary account out.
+category: Privacy
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - da95d7c8-df12-558b-b78e-ac0cf4bd8528
+  - f79cce34-56d5-5cf8-a37c-53b061dc98a8
+  - 69d89556-d806-5cc2-a53f-17c6a91c988b
+  - 4bd56dd1-31cf-5c73-85cc-22c194074571
+  - 731921e2-f8d1-57a2-918f-77473f75c46d
+  - 844e559c-b927-5432-82cd-cfc348ea8e61
+  - 6b44ee62-b4dc-5fcf-806f-4974dfee79be
+  - 9cb49d9d-8d6a-5e80-aca7-d75eee21d7d1
+  - 20c8b417-f5a5-5455-b4ec-a3a985f2931a
+  - f0e8db39-feca-5295-ab39-21a0f9acce4c
+  - 7e55f4ec-22b6-5ae5-b9db-6b95df011ac2
+  - 13d40119-655d-5e74-bf09-73f9210343ad
+  - b42a77e1-e506-56e7-9df7-c96c76063968
+  - 72a735d1-c78c-43b5-916c-e2ec1e52a24e
+  - a93b1668-365d-4151-b12f-db45676238aa
+  - 88584a6c-a67f-49d7-abd3-7f7d0cf9ffa9
+  - 10776843-caa7-4e67-b3ac-c533d554804b
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In browser login and publishing tasks sampled during the window, wrong-account actions fall to zero and login or browse failures per task fall by at least half against the 23 terminal failures in the 2026-12-06 to 2026-12-07 window, with no account rate-limit lockout caused by repeated attempts.
+    window_days: 14
+  needs_review: false
+  rationale: 'Browser login and publishing work repeatedly failed on account identity: a saved login landed on the wrong account, repeated rejected passwords hit a maximum attempts limit, a second account signup in a shared profile logged out the primary account and killed scheduled windows, a wrong stored username burned login attempts, and blocked accounts kept failing identical scheduled windows. No shipped skill covers browser account identity, profile isolation or session continuity, and no connector replaces this browser work. This skill adds a preflight identity check, one account per site per profile with isolation proven before signup, a two attempt login budget, an authoritative profile page session probe, blocked window queue discipline and a read back before publish.'
+  review_after: 2026-12-21T07:52:43.183035+00:00
+  reviewed_at: 2026-12-13T20:17:00-03:30
+  run_id: sirun_4373b22d4a1145f781c71e50a94ee571
